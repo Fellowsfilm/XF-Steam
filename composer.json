@@ -1,0 +1,11 @@
+{
+    "name": "versobit/xf-steam",
+    "description": "Shared Steam API client services for XenForo add-ons.",
+    "type": "xenforo-addon",
+    "license": "proprietary",
+    "autoload": {
+        "psr-4": {
+            "VersoBit\\XFSteam\\": ""
+        }
+    }
+}
