@@ -21,7 +21,7 @@ class Client extends AbstractService
 		$config = $this->app->config();
 		$xfSteam = $config['xfSteam'] ?? [];
 
-		return isset($xfSteam['apiKey']) ? trim((string)$xfSteam['apiKey']) : '';
+		return isset($xfSteam['apiKey']) ? trim((string)$xfSteam['apiKey'], " \n\r\t\v\0") : '';
 	}
 
 	public function hasApiKey(): bool
@@ -35,7 +35,7 @@ class Client extends AbstractService
 	 */
 	public function extractAppIdFromUrl(string $url): ?int
 	{
-		$url = trim($url);
+		$url = trim($url, " \n\r\t\v\0");
 		if ($url === '')
 		{
 			return null;
